@@ -78,11 +78,13 @@ document.documentElement.classList.add('js');
   function resolveShareUrl(raw) {
     if (raw === 'SELF') {
       const u = new URL(window.location.href);
-      u.searchParams.delete('play');
+      u.search = '';
+      u.hash = '';
       return u.toString();
     }
     if (raw && raw.startsWith('PLAY:')) {
       const u = new URL(window.location.href);
+      u.search = '';
       u.hash = '';
       u.searchParams.set('play', raw.slice(5));
       return u.toString();
