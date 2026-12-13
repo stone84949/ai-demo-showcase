@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Demo Vault, playable browser builds and creator notes</title>
+  <meta name="description" content="Curated playable AI browser demos, 3D worlds, and video production notes ready to open or share from any phone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <noscript><style>[role="tabpanel"][hidden]{display:block!important;}</style></noscript>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="wordmark" href="#top" aria-label="AI Demo Vault home">AI Demo Vault</a>
+      <nav aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="#demos">Playable demos</a></li>
+          <li><a href="#playbook">Video notes</a></li>
+          <li><a href="#directories">Directories</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">Playable AI builds, one tap away.</h1>
+          <p class="lead hero__lead">Verified browser games, 3D worlds, and build notes ready on any phone.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#demos">Browse live demos</a>
+            <button class="btn" type="button" data-copy-url="SELF" data-share-native="true" data-share-title="AI Demo Vault">Share showcase</button>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <div class="hero__frame" data-slot="hero" data-kind="product" data-alt="Floating 3D night cutaway of a New York street block and illuminated underground subway station">
+            <img src="assets/screens/spring-street.webp" width="1280" height="800" fetchpriority="high" alt="Floating 3D night cutaway of a New York street block and illuminated underground subway station">
+          </div>
+          <figcaption class="frame-caption">Spring Street After Dark, built in 14 min, 3 prompts with GPT-6.3 Astra.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="demos" aria-labelledby="demos-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="demos-heading">Twelve live browser demos</h2>
+          <p class="section-head__lead">Every link opens in a browser tab with no install. Filter by genre or phone support.</p>
+        </div>
+
+        <div class="catalog-controls" role="region" aria-label="Filter demos">
+          <fieldset class="seg">
+            <legend class="visually-hidden">Filter by category</legend>
+          <button class="seg__btn" type="button" data-filter-category="All" aria-pressed="true">All</button>
+          <button class="seg__btn" type="button" data-filter-category="3D worlds" aria-pressed="false">3D worlds</button>
+          <button class="seg__btn" type="button" data-filter-category="Shooters" aria-pressed="false">Shooters</button>
+          <button class="seg__btn" type="button" data-filter-category="Cozy" aria-pressed="false">Cozy</button>
+            <button class="seg__btn" id="filter-phone" type="button" aria-pressed="false">Phone ready</button>
+          </fieldset>
+          <div class="search-wrap">
+            <label class="visually-hidden" for="demo-search">Search demos</label>
+            <input class="search-input" id="demo-search" name="search" type="search" placeholder="Search title, model, or creator" autocomplete="off">
+          </div>
+        </div>
+
+        <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">12 demos listed</p>
+
+        <div class="demo-grid" id="demo-grid">
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Spring Street After Dark 3D worlds Matthew Berman GPT-6.3 Astra Ten floating 3D New York street and subway cutaways at night with rain reflections and live traffic. Started static in 2 minutes; two follow-ups added orbit controls and lighting. 14 min, 3 prompts">
+        <figure class="demo-item__shot" data-slot="demo-spring-street-after-dark" data-kind="product" data-alt="Floating 3D night cutaway of a New York street block and illuminated underground subway station">
+          <img src="assets/screens/spring-street.webp" width="1280" height="800" loading="lazy" alt="Floating 3D night cutaway of a New York street block and illuminated underground subway station">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://spring-street-after-dark.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Spring Street After Dark</a></h3>
+          <p class="demo-item__summary">Ten floating 3D New York street and subway cutaways at night with rain reflections and live traffic.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>14 min, 3 prompts</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://spring-street-after-dark.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://spring-street-after-dark.matthewberman.chatgpt.site/" data-share-title="Spring Street After Dark">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Shooters" data-phone="true" data-search="Aftershock Shooters Matt Shumer (via Alex Finn) GPT-6.3 Astra WebGPU city demolition sandbox with thirteen tools, collapsible towers, and ten-player phone rooms. Featured at 5:33 in Alex Finn’s review; plays directly on mobile. One-shot + Spawn updates">
+        <figure class="demo-item__shot" data-slot="demo-aftershock" data-kind="product" data-alt="First-person city destruction sandbox with a collapsing hotel tower and demolition menu">
+          <img src="assets/screens/aftershock.webp" width="1280" height="800" loading="lazy" alt="First-person city destruction sandbox with a collapsing hotel tower and demolition menu">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://www.spawn.co/@mattshumer/aftershock" target="_blank" rel="noopener noreferrer">Aftershock</a></h3>
+          <p class="demo-item__summary">WebGPU city demolition sandbox with thirteen tools, collapsible towers, and ten-player phone rooms.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>One-shot + Spawn updates</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://www.spawn.co/@mattshumer/aftershock" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://www.spawn.co/@mattshumer/aftershock" data-share-title="Aftershock">Copy link</button>
+          <a class="demo-item__extra" href="https://browsergaming.com/games/aftershock/" target="_blank" rel="noopener noreferrer">Build notes</a>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Railcraft 3D worlds Matthew Berman GPT-6.3 Astra Garage model railway with four themes, cab cameras, and roads that auto-snap to placed houses. Underspecified three-line prompt testing autonomous design choices. 3-line prompt">
+        <figure class="demo-item__shot" data-slot="demo-railcraft" data-kind="product" data-alt="Miniature 3D model train crossing an alpine railway tabletop inside a garage">
+          <img src="assets/screens/railcraft.webp" width="1280" height="800" loading="lazy" alt="Miniature 3D model train crossing an alpine railway tabletop inside a garage">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://holy-finch-5hep.here.now/" target="_blank" rel="noopener noreferrer">Railcraft</a></h3>
+          <p class="demo-item__summary">Garage model railway with four themes, cab cameras, and roads that auto-snap to placed houses.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>3-line prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://holy-finch-5hep.here.now/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://holy-finch-5hep.here.now/" data-share-title="Railcraft">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Shooters" data-phone="false" data-search="Afterlight Shooters Matthew Berman GPT-6.3 Astra 3D anime arena shooter generated from a single pasted link to Kevin Ngo’s Hollowcore. No external assets supplied. 18 min, 1 link">
+        <figure class="demo-item__shot" data-slot="demo-afterlight" data-kind="product" data-alt="Afterlight 3D anime arena shooter title screen with character art">
+          <img src="assets/screens/afterlight.webp" width="1280" height="800" loading="lazy" alt="Afterlight 3D anime arena shooter title screen with character art">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://afterlight-relay-07.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Afterlight</a></h3>
+          <p class="demo-item__summary">3D anime arena shooter generated from a single pasted link to Kevin Ngo’s Hollowcore.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>18 min, 1 link</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://afterlight-relay-07.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://afterlight-relay-07.matthewberman.chatgpt.site/" data-share-title="Afterlight">Copy link</button>
+          <a class="demo-item__extra" href="https://kevintngo.github.io/hollowcore/" target="_blank" rel="noopener noreferrer">Inspiration (Hollowcore)</a>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Powderline 3D worlds Matthew Berman GPT-6.3 Astra 3D skiing and snowboarding on Palisades Tahoe runs with rideable chairlifts and carving. Shows why fluid movement physics takes multi-turn steering. 12 iterative prompts">
+        <figure class="demo-item__shot" data-slot="demo-powderline" data-kind="product" data-alt="3D snowy alpine ski resort run in Powderline">
+          <img src="assets/screens/powderline.webp" width="1280" height="800" loading="lazy" alt="3D snowy alpine ski resort run in Powderline">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://powderline-silver-basin.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Powderline</a></h3>
+          <p class="demo-item__summary">3D skiing and snowboarding on Palisades Tahoe runs with rideable chairlifts and carving.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>12 iterative prompts</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://powderline-silver-basin.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://powderline-silver-basin.matthewberman.chatgpt.site/" data-share-title="Powderline">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Periapsis 3D worlds Matthew Berman GPT-6.3 Astra 3D spacecraft flight approaching a black hole with cockpit view and event horizon physics. Fast visual WebGL showcase. Single prompt">
+        <figure class="demo-item__shot" data-slot="demo-periapsis" data-kind="product" data-alt="Cockpit view of a spacecraft approaching a glowing black hole accretion disk">
+          <img src="assets/screens/periapsis.webp" width="1280" height="800" loading="lazy" alt="Cockpit view of a spacecraft approaching a glowing black hole accretion disk">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://open-kernel-cw6m.here.now/#cockpit" target="_blank" rel="noopener noreferrer">Periapsis</a></h3>
+          <p class="demo-item__summary">3D spacecraft flight approaching a black hole with cockpit view and event horizon physics.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>Single prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://open-kernel-cw6m.here.now/#cockpit" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://open-kernel-cw6m.here.now/#cockpit" data-share-title="Periapsis">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Starflag 3D worlds Matthew Berman GPT-6.3 Astra 3D Lego-style space adventure with NPCs, power cells, mini-map, and multi-level flight. Second prompt asked to make the worlds much bigger. 50 min, 2 prompts">
+        <figure class="demo-item__shot" data-slot="demo-starflag" data-kind="product" data-alt="3D Lego-style space outpost scene from Starflag">
+          <img src="assets/screens/starflag.webp" width="1280" height="800" loading="lazy" alt="3D Lego-style space outpost scene from Starflag">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://starflag-astral-frontier.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Starflag</a></h3>
+          <p class="demo-item__summary">3D Lego-style space adventure with NPCs, power cells, mini-map, and multi-level flight.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>50 min, 2 prompts</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://starflag-astral-frontier.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://starflag-astral-frontier.matthewberman.chatgpt.site/" data-share-title="Starflag">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="3D worlds" data-phone="false" data-search="Relativity 3D worlds Matthew Berman GPT-6.3 Astra Interactive 3D M.C. Escher staircase world where walking across edges rotates gravity. All 3D assets generated natively in code. Single prompt">
+        <figure class="demo-item__shot" data-slot="demo-relativity" data-kind="product" data-alt="3D impossible stone staircases inspired by M.C. Escher’s Relativity">
+          <img src="assets/screens/relativity.webp" width="1280" height="800" loading="lazy" alt="3D impossible stone staircases inspired by M.C. Escher’s Relativity">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://relativity-in-stone.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Relativity</a></h3>
+          <p class="demo-item__summary">Interactive 3D M.C. Escher staircase world where walking across edges rotates gravity.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>Single prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://relativity-in-stone.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://relativity-in-stone.matthewberman.chatgpt.site/" data-share-title="Relativity">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Cozy" data-phone="false" data-search="Pieceful Cozy Matthew Berman GPT-6.3 Astra 3D tabletop jigsaw puzzles with wood grain, difficulty options, and switchable mountain rooms. Tactile demo non-gamers understand immediately. Single prompt">
+        <figure class="demo-item__shot" data-slot="demo-pieceful" data-kind="product" data-alt="3D tabletop jigsaw puzzle pieces spread across a wooden table">
+          <img src="assets/screens/pieceful.webp" width="1280" height="800" loading="lazy" alt="3D tabletop jigsaw puzzle pieces spread across a wooden table">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://pieceful-jigsaws.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Pieceful</a></h3>
+          <p class="demo-item__summary">3D tabletop jigsaw puzzles with wood grain, difficulty options, and switchable mountain rooms.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>Single prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://pieceful-jigsaws.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://pieceful-jigsaws.matthewberman.chatgpt.site/" data-share-title="Pieceful">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Cozy" data-phone="true" data-search="Stillwater Voyage Cozy Matthew Berman GPT-6.3 Astra Calm 2D pixel-art sailing browser game exploring coastal light beacons. Clean minimal contrast to 3D worlds. Single prompt">
+        <figure class="demo-item__shot" data-slot="demo-stillwater-voyage" data-kind="product" data-alt="Calm 2D pixel-art sailing boat navigating ocean water in Stillwater Voyage">
+          <img src="assets/screens/stillwater-voyage.webp" width="1280" height="800" loading="lazy" alt="Calm 2D pixel-art sailing boat navigating ocean water in Stillwater Voyage">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://stillwater-voyage.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Stillwater Voyage</a></h3>
+          <p class="demo-item__summary">Calm 2D pixel-art sailing browser game exploring coastal light beacons.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>Single prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://stillwater-voyage.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://stillwater-voyage.matthewberman.chatgpt.site/" data-share-title="Stillwater Voyage">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Cozy" data-phone="true" data-search="Stillwater Fishing Cozy Matthew Berman GPT-6.3 Astra Japan-themed browser fishing game: cast a line, wait for a bite, and hold to reel. Quick low-friction mobile demo. Single prompt">
+        <figure class="demo-item__shot" data-slot="demo-stillwater-fishing" data-kind="product" data-alt="Calm Japanese lakeside fishing scene in Stillwater Fishing">
+          <img src="assets/screens/stillwater-fishing.webp" width="1280" height="800" loading="lazy" alt="Calm Japanese lakeside fishing scene in Stillwater Fishing">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://stillwater-fishing.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Stillwater Fishing</a></h3>
+          <p class="demo-item__summary">Japan-themed browser fishing game: cast a line, wait for a bite, and hold to reel.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>Single prompt</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://stillwater-fishing.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://stillwater-fishing.matthewberman.chatgpt.site/" data-share-title="Stillwater Fishing">Copy link</button>
+        </div>
+      </article>
+      <article class="demo-item" data-demo-card data-category="Shooters" data-phone="true" data-search="Hollowcore Shooters Kevin Ngo (fal) Fable 5.2, Opus 5.5, Neon, fal 90s anime bullet-hell dungeon shooter across nine procedural floors with touch and gamepad play. MIT open-source reference that inspired Afterlight. 6-step pipeline">
+        <figure class="demo-item__shot" data-slot="demo-hollowcore" data-kind="product" data-alt="Hollowcore 90s anime top-down bullet-hell shooter title frame">
+          <img src="assets/screens/hollowcore.webp" width="1280" height="800" loading="lazy" alt="Hollowcore 90s anime top-down bullet-hell shooter title frame">
+        </figure>
+        <div class="demo-item__body">
+          <h3 class="demo-item__title"><a href="https://kevintngo.github.io/hollowcore/" target="_blank" rel="noopener noreferrer">Hollowcore</a></h3>
+          <p class="demo-item__summary">90s anime bullet-hell dungeon shooter across nine procedural floors with touch and gamepad play.</p>
+          <dl class="demo-meta">
+            <div class="demo-meta__pair"><dt>Model</dt><dd>Fable 5.2, Opus 5.5, Neon, fal</dd></div>
+            <div class="demo-meta__pair"><dt>Build</dt><dd>6-step pipeline</dd></div>
+          </dl>
+        </div>
+        <div class="demo-item__actions">
+          <a class="btn btn--compact" href="https://kevintngo.github.io/hollowcore/" target="_blank" rel="noopener noreferrer">Launch demo</a>
+          <button class="btn btn--compact" type="button" data-copy-url="https://kevintngo.github.io/hollowcore/" data-share-title="Hollowcore">Copy link</button>
+          <a class="demo-item__extra" href="https://github.com/kevintngo/hollowcore" target="_blank" rel="noopener noreferrer">Source repo</a>
+        </div>
+      </article>
+        </div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <p>No demos match that filter.</p>
+          <button class="btn btn--compact" id="catalog-reset" type="button">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--band" aria-labelledby="spotlight-heading">
+      <div class="container spotlight-grid">
+        <figure class="spotlight__media">
+          <div class="spotlight__frame" data-slot="spotlight" data-kind="product" data-alt="First-person city destruction sandbox with a collapsing hotel tower and demolition menu">
+            <img src="assets/screens/aftershock.webp" width="1280" height="800" loading="lazy" alt="First-person city destruction sandbox with a collapsing hotel tower and demolition menu">
+          </div>
+          <figcaption class="frame-caption">Aftershock on Spawn, playable on desktop and mobile browsers.</figcaption>
+        </figure>
+        <div class="spotlight__copy">
+          <h2 id="spotlight-heading">Best phone demo to hand someone</h2>
+          <p>WebGPU city demolition sandbox with thirteen tools, collapsible towers, and ten-player phone rooms.</p>
+          <dl class="spotlight__facts">
+            <div class="spotlight__row"><dt>Creator</dt><dd>Matt Shumer (via Alex Finn)</dd></div>
+            <div class="spotlight__row"><dt>Model</dt><dd>GPT-6.3 Astra</dd></div>
+            <div class="spotlight__row"><dt>Build</dt><dd>One-shot + Spawn updates</dd></div>
+          </dl>
+          <div class="hero__actions">
+            <a class="btn" href="https://www.spawn.co/@mattshumer/aftershock" target="_blank" rel="noopener noreferrer">Play Aftershock</a>
+            <a class="btn" href="https://youtu.be/4wldC25l3-k?t=333" target="_blank" rel="noopener noreferrer">Watch clip at 5:33</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbook" aria-labelledby="playbook-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="playbook-heading">Style notes and video ideas</h2>
+          <p class="section-head__lead">Patterns, source reviews, clips, and next shoots distilled from both videos.</p>
+        </div>
+
+        <div data-switch>
+          <div class="seg switcher__bar" role="tablist" aria-label="Video playbook views">
+            <button class="seg__btn" role="tab" id="tab-patterns" aria-selected="true" aria-controls="panel-patterns" type="button">Creator patterns</button>
+            <button class="seg__btn" role="tab" id="tab-sources" aria-selected="false" aria-controls="panel-sources" tabindex="-1" type="button">Source reviews</button>
+            <button class="seg__btn" role="tab" id="tab-clips" aria-selected="false" aria-controls="panel-clips" tabindex="-1" type="button">Video-only clips</button>
+            <button class="seg__btn" role="tab" id="tab-ideas" aria-selected="false" aria-controls="panel-ideas" tabindex="-1" type="button">Next five ideas</button>
+          </div>
+
+          <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns">
+            <ul class="rows-list">
+          <li class="rows-list__item">
+            <h3 class="rows-list__title">Earn trust first</h3>
+            <p class="rows-list__detail">Call out the prior miss first, or hold one payoff until minute eight.</p>
+          </li>
+          <li class="rows-list__item">
+            <h3 class="rows-list__title">Prompt, live play, detail</h3>
+            <p class="rows-list__detail">Show the prompt, jump to play, and point to one autonomous choice.</p>
+          </li>
+          <li class="rows-list__item">
+            <h3 class="rows-list__title">Show iteration and cost</h3>
+            <p class="rows-list__detail">Twelve prompts on Powderline and 2% quota beat magic claims.</p>
+          </li>
+          <li class="rows-list__item">
+            <h3 class="rows-list__title">One deliberate break</h3>
+            <p class="rows-list__detail">Drop one parody beat or answer the top skeptic comment on camera.</p>
+          </li>
+            </ul>
+          </section>
+
+          <section role="tabpanel" id="panel-sources" aria-labelledby="tab-sources" hidden>
+            <div class="source-videos">
+        <article class="source-video">
+          <h3>OpenAI Is So Back</h3>
+          <p class="source-video__meta">Matthew Berman, 2026-12-11, 35:39</p>
+          <p>Opens with blunt skepticism, shows the three-line prompt before live play, and calls out autonomous details.</p>
+          <a class="rows-list__link" href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Watch Matthew Berman’s review</a>
+        </article>
+        <article class="source-video">
+          <h3>ChatGPT 6.3 Astra is the GREATEST AI model ever released</h3>
+          <p class="source-video__meta">Alex Finn, 2026-12-11, 15:27</p>
+          <p>Holds an open loop until minute eight, shows how Astra plans with 24 concept images, and cites real quota math.</p>
+          <a class="rows-list__link" href="https://youtu.be/4wldC25l3-k" target="_blank" rel="noopener noreferrer">Watch Alex Finn’s review</a>
+        </article>
+            </div>
+          </section>
+
+          <section role="tabpanel" id="panel-clips" aria-labelledby="tab-clips" hidden>
+            <ul class="rows-list">
+          <li class="rows-list__item">
+            <div>
+              <h3 class="rows-list__title">Top-down extraction shooter, 40-page roadmap, and gameplay clip</h3>
+              <p class="rows-list__sub">Alex Finn</p>
+            </div>
+            <div>
+              <p class="rows-list__detail">Model generated 24 concept images before coding, built all 3D models, wrote a 36-month roadmap, and self-recorded a 12-second clip using 2% quota.</p>
+              <a class="rows-list__link" href="https://youtu.be/4wldC25l3-k?t=40" target="_blank" rel="noopener noreferrer">Watch source video</a>
+            </div>
+          </li>
+          <li class="rows-list__item">
+            <div>
+              <h3 class="rows-list__title">Megalophobia AI short film</h3>
+              <p class="rows-list__sub">Matthew Berman</p>
+            </div>
+            <div>
+              <p class="rows-list__detail">Distant giant monster with road reflections, spinning turbines, ambient birds, camera breathing, and ground-shake impacts.</p>
+              <a class="rows-list__link" href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Watch source video</a>
+            </div>
+          </li>
+          <li class="rows-list__item">
+            <div>
+              <h3 class="rows-list__title">Interactive crowd-parting simulation</h3>
+              <p class="rows-list__sub">Matthew Berman (Matt Turck clip)</p>
+            </div>
+            <div>
+              <p class="rows-list__detail">Rebuilt an interactive infinite crowd-parting scene from one blurry clip using two words: build this.</p>
+              <a class="rows-list__link" href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Watch source video</a>
+            </div>
+          </li>
+          <li class="rows-list__item">
+            <div>
+              <h3 class="rows-list__title">WET AI slop parody ad</h3>
+              <p class="rows-list__sub">Matthew Berman</p>
+            </div>
+            <div>
+              <p class="rows-list__detail">Water trained on the entire ocean, with CEO Kevin paywalling the second sip at $99 a month.</p>
+              <a class="rows-list__link" href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Watch source video</a>
+            </div>
+          </li>
+            </ul>
+          </section>
+
+          <section role="tabpanel" id="panel-ideas" aria-labelledby="tab-ideas" hidden>
+            <ol class="ideas-list">
+          <li class="ideas-list__item">
+            <div>
+              <h3 class="rows-list__title">Hand someone a phone running three AI worlds</h3>
+              <p class="rows-list__sub">60-second Short</p>
+            </div>
+            <p class="rows-list__detail">Let non-tech friends play Aftershock or Spring Street, then reveal the prompt and build time.</p>
+          </li>
+          <li class="ideas-list__item">
+            <div>
+              <h3 class="rows-list__title">One-link clone test: frontier vs. local fleet</h3>
+              <p class="rows-list__sub">OpenBot Team Showdown</p>
+            </div>
+            <p class="rows-list__detail">Give one clip to Astra 6.3 and local Skytech or BEAST models; compare playability, time, and cost.</p>
+          </li>
+          <li class="ideas-list__item">
+            <div>
+              <h3 class="rows-list__title">Three-line prompt vs. twelve-prompt reality</h3>
+              <p class="rows-list__sub">Did AI Actually Help?</p>
+            </div>
+            <p class="rows-list__detail">Put draft one beside draft twelve so viewers see what real steering actually takes.</p>
+          </li>
+          <li class="ideas-list__item">
+            <div>
+              <h3 class="rows-list__title">Speed-test AI on my own live site</h3>
+              <p class="rows-list__sub">Stopwatch benchmark</p>
+            </div>
+            <p class="rows-list__detail">Run a Scarlet-style optimization pass on ProjectCalc, AisleScore, or Mission Control.</p>
+          </li>
+          <li class="ideas-list__item">
+            <div>
+              <h3 class="rows-list__title">Overnight Persistent Mode teardown</h3>
+              <p class="rows-list__sub">Morning reveal</p>
+            </div>
+            <p class="rows-list__detail">Queue one ambitious spec overnight in Orca and review what shipped versus what went sideways.</p>
+          </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directories" aria-labelledby="directories-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="directories-heading">Tools and live indexes</h2>
+          <p class="section-head__lead">Open-source builds and companion game catalogs.</p>
+        </div>
+        <ul class="rows-list">
+        <li class="dir-row">
+          <h3>Scarlet</h3>
+          <p>AI video editor; Astra cut loads from 480 ms to 33 ms.</p>
+          <a class="btn btn--compact" href="https://github.com/Forward-Future/scarlet" target="_blank" rel="noopener noreferrer">Open repo</a>
+        </li>
+        <li class="dir-row">
+          <h3>Neon Gamewall</h3>
+          <p>Fourteen playable GPT-6.3 Astra browser games.</p>
+          <a class="btn btn--compact" href="https://neongamewall.com/gpt-6-3-astra-games" target="_blank" rel="noopener noreferrer">Open index</a>
+        </li>
+        <li class="dir-row">
+          <h3>BrowserGaming</h3>
+          <p>Browser games with build timelines and phone checks.</p>
+          <a class="btn btn--compact" href="https://browsergaming.com/games/" target="_blank" rel="noopener noreferrer">Open index</a>
+        </li>
+        <li class="dir-row">
+          <h3>Agent Use Cases</h3>
+          <p>Curated AI agent workflow catalog.</p>
+          <a class="btn btn--compact" href="https://agentusecases.ai/" target="_blank" rel="noopener noreferrer">Open index</a>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__mast">AI Demo Vault</p>
+      <div class="site-footer__bar">
+        <ul class="site-footer__links">
+          <li><a href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Matthew Berman</a></li>
+          <li><a href="https://youtu.be/4wldC25l3-k" target="_blank" rel="noopener noreferrer">Alex Finn</a></li>
+          <li><a href="https://github.com/stone84949/ai-demo-showcase" target="_blank" rel="noopener noreferrer">GitHub source</a></li>
+        </ul>
+        <p class="site-footer__note">Updated 2026-12-13 from data/demos.json.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

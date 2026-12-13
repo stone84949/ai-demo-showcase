@@ -1,0 +1,325 @@
+{
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "id": "berman-astra-63",
+      "creator": "Matthew Berman",
+      "title": "OpenAI Is So Back",
+      "shortLabel": "Watch Matthew Berman’s review",
+      "url": "https://youtu.be/TcFllBLc8F0",
+      "published": "2026-12-11",
+      "duration": "35:39",
+      "model": "GPT-6.3 Astra",
+      "styleSummary": "Opens with blunt skepticism, shows the three-line prompt before live play, and calls out autonomous details."
+    },
+    {
+      "id": "finn-astra-63",
+      "creator": "Alex Finn",
+      "title": "ChatGPT 6.3 Astra is the GREATEST AI model ever released",
+      "shortLabel": "Watch Alex Finn’s review",
+      "url": "https://youtu.be/4wldC25l3-k",
+      "published": "2026-12-11",
+      "duration": "15:27",
+      "model": "GPT-6.3 Astra",
+      "styleSummary": "Holds an open loop until minute eight, shows how Astra plans with 24 concept images, and cites real quota math."
+    }
+  ],
+  "demos": [
+    {
+      "id": "spring-street-after-dark",
+      "title": "Spring Street After Dark",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://spring-street-after-dark.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": true,
+      "phoneFriendly": false,
+      "buildTime": "14 min, 3 prompts",
+      "summary": "Ten floating 3D New York street and subway cutaways at night with rain reflections and live traffic.",
+      "promptNote": "Started static in 2 minutes; two follow-ups added orbit controls and lighting.",
+      "image": "assets/screens/spring-street.webp",
+      "imageAlt": "Floating 3D night cutaway of a New York street block and illuminated underground subway station"
+    },
+    {
+      "id": "aftershock",
+      "title": "Aftershock",
+      "category": "Shooters",
+      "creator": "Matt Shumer (via Alex Finn)",
+      "model": "GPT-6.3 Astra",
+      "url": "https://www.spawn.co/@mattshumer/aftershock",
+      "extraUrl": "https://browsergaming.com/games/aftershock/",
+      "extraLabel": "Build notes",
+      "sourceId": "finn-astra-63",
+      "timestampUrl": "https://youtu.be/4wldC25l3-k?t=333",
+      "featured": true,
+      "phoneFriendly": true,
+      "buildTime": "One-shot + Spawn updates",
+      "summary": "WebGPU city demolition sandbox with thirteen tools, collapsible towers, and ten-player phone rooms.",
+      "promptNote": "Featured at 5:33 in Alex Finn’s review; plays directly on mobile.",
+      "image": "assets/screens/aftershock.webp",
+      "imageAlt": "First-person city destruction sandbox with a collapsing hotel tower and demolition menu"
+    },
+    {
+      "id": "railcraft",
+      "title": "Railcraft",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://holy-finch-5hep.here.now/",
+      "sourceId": "berman-astra-63",
+      "featured": true,
+      "phoneFriendly": false,
+      "buildTime": "3-line prompt",
+      "summary": "Garage model railway with four themes, cab cameras, and roads that auto-snap to placed houses.",
+      "promptNote": "Underspecified three-line prompt testing autonomous design choices.",
+      "image": "assets/screens/railcraft.webp",
+      "imageAlt": "Miniature 3D model train crossing an alpine railway tabletop inside a garage"
+    },
+    {
+      "id": "afterlight",
+      "title": "Afterlight",
+      "category": "Shooters",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://afterlight-relay-07.matthewberman.chatgpt.site/",
+      "extraUrl": "https://kevintngo.github.io/hollowcore/",
+      "extraLabel": "Inspiration (Hollowcore)",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "18 min, 1 link",
+      "summary": "3D anime arena shooter generated from a single pasted link to Kevin Ngo’s Hollowcore.",
+      "promptNote": "No external assets supplied.",
+      "image": "assets/screens/afterlight.webp",
+      "imageAlt": "Afterlight 3D anime arena shooter title screen with character art"
+    },
+    {
+      "id": "powderline",
+      "title": "Powderline",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://powderline-silver-basin.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "12 iterative prompts",
+      "summary": "3D skiing and snowboarding on Palisades Tahoe runs with rideable chairlifts and carving.",
+      "promptNote": "Shows why fluid movement physics takes multi-turn steering.",
+      "image": "assets/screens/powderline.webp",
+      "imageAlt": "3D snowy alpine ski resort run in Powderline"
+    },
+    {
+      "id": "periapsis",
+      "title": "Periapsis",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://open-kernel-cw6m.here.now/#cockpit",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "Single prompt",
+      "summary": "3D spacecraft flight approaching a black hole with cockpit view and event horizon physics.",
+      "promptNote": "Fast visual WebGL showcase.",
+      "image": "assets/screens/periapsis.webp",
+      "imageAlt": "Cockpit view of a spacecraft approaching a glowing black hole accretion disk"
+    },
+    {
+      "id": "starflag",
+      "title": "Starflag",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://starflag-astral-frontier.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "50 min, 2 prompts",
+      "summary": "3D Lego-style space adventure with NPCs, power cells, mini-map, and multi-level flight.",
+      "promptNote": "Second prompt asked to make the worlds much bigger.",
+      "image": "assets/screens/starflag.webp",
+      "imageAlt": "3D Lego-style space outpost scene from Starflag"
+    },
+    {
+      "id": "relativity",
+      "title": "Relativity",
+      "category": "3D worlds",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://relativity-in-stone.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "Single prompt",
+      "summary": "Interactive 3D M.C. Escher staircase world where walking across edges rotates gravity.",
+      "promptNote": "All 3D assets generated natively in code.",
+      "image": "assets/screens/relativity.webp",
+      "imageAlt": "3D impossible stone staircases inspired by M.C. Escher’s Relativity"
+    },
+    {
+      "id": "pieceful",
+      "title": "Pieceful",
+      "category": "Cozy",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://pieceful-jigsaws.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": false,
+      "buildTime": "Single prompt",
+      "summary": "3D tabletop jigsaw puzzles with wood grain, difficulty options, and switchable mountain rooms.",
+      "promptNote": "Tactile demo non-gamers understand immediately.",
+      "image": "assets/screens/pieceful.webp",
+      "imageAlt": "3D tabletop jigsaw puzzle pieces spread across a wooden table"
+    },
+    {
+      "id": "stillwater-voyage",
+      "title": "Stillwater Voyage",
+      "category": "Cozy",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://stillwater-voyage.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": true,
+      "buildTime": "Single prompt",
+      "summary": "Calm 2D pixel-art sailing browser game exploring coastal light beacons.",
+      "promptNote": "Clean minimal contrast to 3D worlds.",
+      "image": "assets/screens/stillwater-voyage.webp",
+      "imageAlt": "Calm 2D pixel-art sailing boat navigating ocean water in Stillwater Voyage"
+    },
+    {
+      "id": "stillwater-fishing",
+      "title": "Stillwater Fishing",
+      "category": "Cozy",
+      "creator": "Matthew Berman",
+      "model": "GPT-6.3 Astra",
+      "url": "https://stillwater-fishing.matthewberman.chatgpt.site/",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": true,
+      "buildTime": "Single prompt",
+      "summary": "Japan-themed browser fishing game: cast a line, wait for a bite, and hold to reel.",
+      "promptNote": "Quick low-friction mobile demo.",
+      "image": "assets/screens/stillwater-fishing.webp",
+      "imageAlt": "Calm Japanese lakeside fishing scene in Stillwater Fishing"
+    },
+    {
+      "id": "hollowcore",
+      "title": "Hollowcore",
+      "category": "Shooters",
+      "creator": "Kevin Ngo (fal)",
+      "model": "Fable 5.2, Opus 5.5, Neon, fal",
+      "url": "https://kevintngo.github.io/hollowcore/",
+      "extraUrl": "https://github.com/kevintngo/hollowcore",
+      "extraLabel": "Source repo",
+      "sourceId": "berman-astra-63",
+      "featured": false,
+      "phoneFriendly": true,
+      "buildTime": "6-step pipeline",
+      "summary": "90s anime bullet-hell dungeon shooter across nine procedural floors with touch and gamepad play.",
+      "promptNote": "MIT open-source reference that inspired Afterlight.",
+      "image": "assets/screens/hollowcore.webp",
+      "imageAlt": "Hollowcore 90s anime top-down bullet-hell shooter title frame"
+    }
+  ],
+  "videoOnly": [
+    {
+      "title": "Top-down extraction shooter, 40-page roadmap, and gameplay clip",
+      "creator": "Alex Finn",
+      "url": "https://youtu.be/4wldC25l3-k?t=40",
+      "note": "Model generated 24 concept images before coding, built all 3D models, wrote a 36-month roadmap, and self-recorded a 12-second clip using 2% quota."
+    },
+    {
+      "title": "Megalophobia AI short film",
+      "creator": "Matthew Berman",
+      "url": "https://youtu.be/TcFllBLc8F0",
+      "note": "Distant giant monster with road reflections, spinning turbines, ambient birds, camera breathing, and ground-shake impacts."
+    },
+    {
+      "title": "Interactive crowd-parting simulation",
+      "creator": "Matthew Berman (Matt Turck clip)",
+      "url": "https://youtu.be/TcFllBLc8F0",
+      "note": "Rebuilt an interactive infinite crowd-parting scene from one blurry clip using two words: build this."
+    },
+    {
+      "title": "WET AI slop parody ad",
+      "creator": "Matthew Berman",
+      "url": "https://youtu.be/TcFllBLc8F0",
+      "note": "Water trained on the entire ocean, with CEO Kevin paywalling the second sip at $99 a month."
+    }
+  ],
+  "stylePatterns": [
+    {
+      "name": "Earn trust first",
+      "detail": "Call out the prior miss first, or hold one payoff until minute eight."
+    },
+    {
+      "name": "Prompt, live play, detail",
+      "detail": "Show the prompt, jump to play, and point to one autonomous choice."
+    },
+    {
+      "name": "Show iteration and cost",
+      "detail": "Twelve prompts on Powderline and 2% quota beat magic claims."
+    },
+    {
+      "name": "One deliberate break",
+      "detail": "Drop one parody beat or answer the top skeptic comment on camera."
+    }
+  ],
+  "videoIdeas": [
+    {
+      "title": "Hand someone a phone running three AI worlds",
+      "format": "60-second Short",
+      "angle": "Let non-tech friends play Aftershock or Spring Street, then reveal the prompt and build time."
+    },
+    {
+      "title": "One-link clone test: frontier vs. local fleet",
+      "format": "OpenBot Team Showdown",
+      "angle": "Give one clip to Astra 6.3 and local Skytech or BEAST models; compare playability, time, and cost."
+    },
+    {
+      "title": "Three-line prompt vs. twelve-prompt reality",
+      "format": "Did AI Actually Help?",
+      "angle": "Put draft one beside draft twelve so viewers see what real steering actually takes."
+    },
+    {
+      "title": "Speed-test AI on my own live site",
+      "format": "Stopwatch benchmark",
+      "angle": "Run a Scarlet-style optimization pass on ProjectCalc, AisleScore, or Mission Control."
+    },
+    {
+      "title": "Overnight Persistent Mode teardown",
+      "format": "Morning reveal",
+      "angle": "Queue one ambitious spec overnight in Orca and review what shipped versus what went sideways."
+    }
+  ],
+  "directories": [
+    {
+      "title": "Scarlet",
+      "url": "https://github.com/Forward-Future/scarlet",
+      "actionLabel": "Open repo",
+      "note": "AI video editor; Astra cut loads from 480 ms to 33 ms."
+    },
+    {
+      "title": "Neon Gamewall",
+      "url": "https://neongamewall.com/gpt-6-3-astra-games",
+      "actionLabel": "Open index",
+      "note": "Fourteen playable GPT-6.3 Astra browser games."
+    },
+    {
+      "title": "BrowserGaming",
+      "url": "https://browsergaming.com/games/",
+      "actionLabel": "Open index",
+      "note": "Browser games with build timelines and phone checks."
+    },
+    {
+      "title": "Agent Use Cases",
+      "url": "https://agentusecases.ai/",
+      "actionLabel": "Open index",
+      "note": "Curated AI agent workflow catalog."
+    }
+  ]
+}
