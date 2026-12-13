@@ -21,7 +21,8 @@ const heroDemo = data.demos[0];
 const spotlightDemo = data.demos.find((d) => d.id === 'aftershock') || data.demos[1];
 
 const demoCardsHtml = data.demos.map((d) => {
-  const searchBlob = [d.title, d.category, d.creator, d.model, d.summary, d.promptNote, d.buildTime].join(' ');
+  const canEmbed = d.embeddable !== false;
+  const searchBlob = [d.title, d.category, d.model, d.summary, d.promptNote, d.buildTime].join(' ');
   const imgBlock = hasImage(d.image)
     ? `        <figure class="demo-item__shot" data-slot="demo-${esc(d.id)}" data-kind="product" data-alt="${esc(d.imageAlt || d.title)}">
           <img src="${esc(d.image)}" width="1280" height="800" loading="lazy" alt="${esc(d.imageAlt || d.title)}">
@@ -30,9 +31,13 @@ const demoCardsHtml = data.demos.map((d) => {
   const extraLink = d.extraUrl
     ? `          <a class="demo-item__extra" href="${esc(d.extraUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.extraLabel || 'More info')}</a>\n`
     : '';
-  return `      <article class="demo-item" data-demo-card data-category="${esc(d.category)}" data-phone="${d.phoneFriendly ? 'true' : 'false'}" data-search="${esc(searchBlob)}">
+  const playAttrs = canEmbed
+    ? ` data-play-id="${esc(d.id)}" data-play-url="${esc(d.url)}" data-play-title="${esc(d.title)}"`
+    : '';
+  const copyTarget = canEmbed ? `PLAY:${d.id}` : d.url;
+  return `      <article class="demo-item" data-demo-card data-demo-id="${esc(d.id)}" data-category="${esc(d.category)}" data-phone="${d.phoneFriendly ? 'true' : 'false'}" data-search="${esc(searchBlob)}">
 ${imgBlock}        <div class="demo-item__body">
-          <h3 class="demo-item__title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
+          <h3 class="demo-item__title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"${playAttrs}>${esc(d.title)}</a></h3>
           <p class="demo-item__summary">${esc(d.summary)}</p>
           <dl class="demo-meta">
             <div class="demo-meta__pair"><dt>Model</dt><dd>${esc(d.model)}</dd></div>
@@ -40,8 +45,8 @@ ${imgBlock}        <div class="demo-item__body">
           </dl>
         </div>
         <div class="demo-item__actions">
-          <a class="btn btn--compact" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Launch demo</a>
-          <button class="btn btn--compact" type="button" data-copy-url="${esc(d.url)}" data-share-title="${esc(d.title)}">Copy link</button>
+          <a class="btn btn--compact" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"${playAttrs}>${canEmbed ? 'Play here' : 'Play on Spawn'}</a>
+          <button class="btn btn--compact" type="button" data-copy-url="${esc(copyTarget)}" data-share-title="${esc(d.title)}">Copy link</button>
 ${extraLink}        </div>
       </article>`;
 }).join('\n');
@@ -142,7 +147,7 @@ const html = `<!doctype html>
       <div class="container">
         <div class="section-head">
           <h2 id="demos-heading">Twelve live browser demos</h2>
-          <p class="section-head__lead">Every link opens in a browser tab with no install. Filter by genre or phone support.</p>
+          <p class="section-head__lead">Eleven play right here; Aftershock opens on Spawn.</p>
         </div>
 
         <div class="catalog-controls" role="region" aria-label="Filter demos">
@@ -153,7 +158,7 @@ ${filterButtonsHtml}
           </fieldset>
           <div class="search-wrap">
             <label class="visually-hidden" for="demo-search">Search demos</label>
-            <input class="search-input" id="demo-search" name="search" type="search" placeholder="Search title, model, or creator" autocomplete="off">
+            <input class="search-input" id="demo-search" name="search" type="search" placeholder="Search title, genre, or model" autocomplete="off">
           </div>
         </div>
 
@@ -182,7 +187,7 @@ ${demoCardsHtml}
           <h2 id="spotlight-heading">Best phone demo to hand someone</h2>
           <p>${esc(spotlightDemo.summary)}</p>
           <dl class="spotlight__facts">
-            <div class="spotlight__row"><dt>Creator</dt><dd>${esc(spotlightDemo.creator)}</dd></div>
+            <div class="spotlight__row"><dt>Devices</dt><dd>Phone and desktop browsers</dd></div>
             <div class="spotlight__row"><dt>Model</dt><dd>${esc(spotlightDemo.model)}</dd></div>
             <div class="spotlight__row"><dt>Build</dt><dd>${esc(spotlightDemo.buildTime)}</dd></div>
           </dl>
@@ -254,14 +259,26 @@ ${directoriesHtml}
       <p class="site-footer__mast">AI Demo Vault</p>
       <div class="site-footer__bar">
         <ul class="site-footer__links">
-          <li><a href="https://youtu.be/TcFllBLc8F0" target="_blank" rel="noopener noreferrer">Matthew Berman</a></li>
-          <li><a href="https://youtu.be/4wldC25l3-k" target="_blank" rel="noopener noreferrer">Alex Finn</a></li>
+          <li><a href="#demos">Playable demos</a></li>
+          <li><a href="#playbook">Video notes and credits</a></li>
           <li><a href="https://github.com/stone84949/ai-demo-showcase" target="_blank" rel="noopener noreferrer">GitHub source</a></li>
         </ul>
         <p class="site-footer__note">Updated ${esc(data.updatedAt)} from data/demos.json.</p>
       </div>
     </div>
   </footer>
+
+  <dialog class="viewer" id="demo-viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <h2 class="viewer__title" id="viewer-title">Demo</h2>
+      <div class="viewer__actions">
+        <button class="btn btn--compact" id="viewer-share" type="button">Copy share link</button>
+        <a class="btn btn--compact" id="viewer-external" href="#demos" target="_blank" rel="noopener noreferrer">Open in tab</a>
+        <button class="btn btn--compact" id="viewer-close" type="button">Close</button>
+      </div>
+    </div>
+    <iframe class="viewer__frame" id="viewer-frame" title="Playable AI demo" src="about:blank" allow="fullscreen; pointer-lock; autoplay; gamepad; xr-spatial-tracking" allowfullscreen></iframe>
+  </dialog>
 
   <script src="assets/app.js" defer></script>
 </body>

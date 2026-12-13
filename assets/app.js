@@ -75,48 +75,140 @@ document.documentElement.classList.add('js');
     applyFilters();
   }
 
+  function resolveShareUrl(raw) {
+    if (raw === 'SELF') {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('play');
+      return u.toString();
+    }
+    if (raw && raw.startsWith('PLAY:')) {
+      const u = new URL(window.location.href);
+      u.hash = '';
+      u.searchParams.set('play', raw.slice(5));
+      return u.toString();
+    }
+    return raw;
+  }
+
+  async function copyText(url, title, allowNative) {
+    if (allowNative && navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title, url });
+        return 'shared';
+      } catch {
+        // Fall through to clipboard copy if user dismissed share sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const tmp = document.createElement('textarea');
+      tmp.value = url;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+    }
+    return 'copied';
+  }
+
   // Copy / Share link buttons
   document.querySelectorAll('[data-copy-url]').forEach((btn) => {
     const defaultLabel = btn.textContent;
     let timer = null;
 
     btn.addEventListener('click', async () => {
-      const url = btn.dataset.copyUrl === 'SELF' ? window.location.href : btn.dataset.copyUrl;
+      const url = resolveShareUrl(btn.dataset.copyUrl);
       const title = btn.dataset.shareTitle || document.title;
-
-      // On touch devices with Web Share API, share directly for page-level share button
-      if (btn.dataset.shareNative === 'true' && navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-        try {
-          await navigator.share({ title, url });
-          return;
-        } catch {
-          // Fall through to clipboard copy if user dismissed share sheet
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(url);
+      const outcome = await copyText(url, title, btn.dataset.shareNative === 'true');
+      if (outcome === 'copied') {
         btn.textContent = 'Copied';
-      } catch {
-        const tmp = document.createElement('textarea');
-        tmp.value = url;
-        tmp.setAttribute('readonly', '');
-        tmp.style.position = 'fixed';
-        tmp.style.opacity = '0';
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        document.body.removeChild(tmp);
-        btn.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
       }
-
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        btn.textContent = defaultLabel;
-      }, 1800);
     });
   });
 
+  // Fullscreen embedded demo viewer
+  const viewer = document.getElementById('demo-viewer');
+  const viewerTitle = document.getElementById('viewer-title');
+  const viewerFrame = document.getElementById('viewer-frame');
+  const viewerExternal = document.getElementById('viewer-external');
+  const viewerShare = document.getElementById('viewer-share');
+  const viewerClose = document.getElementById('viewer-close');
+
+  if (viewer && viewerFrame && viewerTitle && viewerExternal && viewerClose) {
+    let lastTrigger = null;
+    let activePlayId = null;
+    let shareTimer = null;
+    const defaultShareLabel = viewerShare ? viewerShare.textContent : 'Copy share link';
+
+    function openDemo(id, url, title, triggerEl) {
+      lastTrigger = triggerEl || null;
+      activePlayId = id;
+      viewerTitle.textContent = title;
+      viewerExternal.href = url;
+      viewerFrame.title = title;
+      viewerFrame.src = url;
+      if (!viewer.open) viewer.showModal();
+      const u = new URL(window.location.href);
+      u.searchParams.set('play', id);
+      history.replaceState(null, '', u.toString());
+    }
+
+    function closeDemo() {
+      viewerFrame.src = 'about:blank';
+      activePlayId = null;
+      if (viewer.open) viewer.close();
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('play')) {
+        u.searchParams.delete('play');
+        history.replaceState(null, '', u.toString());
+      }
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    }
+
+    document.querySelectorAll('[data-play-url]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openDemo(el.dataset.playId, el.dataset.playUrl, el.dataset.playTitle || el.textContent, el);
+      });
+    });
+
+    viewerClose.addEventListener('click', closeDemo);
+    viewer.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeDemo();
+    });
+
+    if (viewerShare) {
+      viewerShare.addEventListener('click', async () => {
+        if (!activePlayId) return;
+        const url = resolveShareUrl('PLAY:' + activePlayId);
+        const outcome = await copyText(url, viewerTitle.textContent, true);
+        if (outcome === 'copied') {
+          viewerShare.textContent = 'Copied';
+          clearTimeout(shareTimer);
+          shareTimer = setTimeout(() => {
+            viewerShare.textContent = defaultShareLabel;
+          }, 1800);
+        }
+      });
+    }
+
+    // Deep-link auto-open (?play=<id>)
+    const initialId = new URL(window.location.href).searchParams.get('play');
+    if (initialId) {
+      const match = document.querySelector('[data-play-id="' + CSS.escape(initialId) + '"]');
+      if (match) openDemo(match.dataset.playId, match.dataset.playUrl, match.dataset.playTitle, null);
+    }
+  }
   // Switcher tabs (accessible keyboard + progressive enhancement)
   document.querySelectorAll('[data-switch]').forEach((wrap) => {
     const tabs = Array.from(wrap.querySelectorAll('[role="tab"]'));
